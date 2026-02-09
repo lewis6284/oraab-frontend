@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full bg-slate-900">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ORAAB | Medical Center Management</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        navy: {
+                            900: '#0f172a',
+                            800: '#1e293b',
+                            700: '#334155',
+                        },
+                        darkbg: '#343434',
+                        cardicon: '#862646',
+                        btnDark: '#333333',
+                        accentGreen: '#00904A',
+                        accentRed: '#DA291C',
+                        gold: '#C5A96F',
+                        emerald: {
+                            500: '#10b981',
+                        },
+                        rose: {
+                            500: '#f43f5e',
+                        },
+                        yellow: {
+                            500: '#facc15',
+                        },
+                        blue: {
+                            500: '#3b82f6',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        outfit: ['Outfit', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer components {
+            .btn {
+                @apply px-4 py-2 rounded-lg font-medium transition-all duration-200 active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed;
+            }
+            .btn-primary {
+                @apply bg-emerald-500 hover:bg-emerald-600 text-white shadow-lg shadow-emerald-500/20;
+            }
+            .btn-secondary {
+                @apply bg-navy-700 hover:bg-navy-600 text-white;
+            }
+            .card {
+                @apply bg-navy-800 border border-slate-700/50 rounded-xl p-6 shadow-xl;
+            }
+            .input-field {
+                @apply w-full bg-navy-900 border border-slate-700 rounded-lg px-4 py-2 text-white focus:outline-none focus:ring-2 focus:ring-emerald-500/50 focus:border-emerald-500 transition-all;
+            }
+            .badge {
+                @apply px-2.5 py-0.5 rounded-full text-xs font-semibold;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+
+<body class="h-full text-slate-200 font-sans selection:bg-emerald-500/30">
+    <!-- Main App Container -->
+    <div id="app" class="min-h-full flex flex-col">
+        <!-- Loader during initial boot -->
+        <div id="initial-loader" class="fixed inset-0 bg-navy-900 flex items-center justify-center z-[9999]">
+            <div class="flex flex-col items-center">
+                <div class="w-12 h-12 border-4 border-emerald-500/20 border-t-emerald-500 rounded-full animate-spin">
+                </div>
+                <p class="mt-4 text-emerald-500 font-outfit font-semibold tracking-wider">ORAAB</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="assets/js/api.js"></script>
+    <script src="assets/js/auth.js"></script>
+    <script src="assets/js/ui.js"></script>
+    <script src="assets/js/layout.js"></script>
+    <script src="assets/js/router.js"></script>
+
+    <!-- Page Modules -->
+    <script src="pages/home.page.js"></script>
+    <script src="pages/recruitment.dashboard.js"></script>
+    <script src="pages/medical.dashboard.js"></script>
+    <script src="pages/oraab.dashboard.js"></script>
+    <script src="pages/verify.page.js"></script>
+
+    <script>
+        // Entry point
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log('ORAAB Frontend Initialized');
+            // Router will take over from here
+            window.router.init();
+        });
+    </script>
+</body>
+
+</html>

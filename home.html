@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MCappointment | Medical Appointment Platform</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #333333;
+            /* Fond gris foncé exact */
+        }
+
+        /* Reproduction des formes géométriques en arrière-plan avec CSS */
+        .bg-shape-green {
+            position: absolute;
+            right: -100px;
+            top: 50%;
+            width: 400px;
+            height: 400px;
+            border: 40px solid #00904A;
+            border-radius: 50%;
+            transform: translateY(-50%) rotate(45deg);
+            border-left-color: transparent;
+            border-bottom-color: transparent;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .bg-shape-red {
+            position: absolute;
+            right: 140px;
+            top: 70%;
+            width: 100px;
+            height: 20px;
+            background-color: #DA291C;
+            transform: rotate(-45deg);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .bg-shape-white-curve {
+            position: absolute;
+            right: -50px;
+            top: 40%;
+            width: 420px;
+            height: 420px;
+            border: 40px solid white;
+            border-radius: 50%;
+            transform: translateY(-50%) rotate(45deg);
+            border-left-color: transparent;
+            border-bottom-color: transparent;
+            opacity: 1;
+            z-index: -1;
+            clip-path: polygon(50% 0%, 100% 0, 100% 50%, 50% 50%);
+        }
+    </style>
+</head>
+
+<body class="text-white min-h-screen flex flex-col relative overflow-x-hidden">
+
+    <div class="hidden lg:block bg-shape-white-curve"></div>
+    <div class="hidden lg:block bg-shape-green"></div>
+    <div class="hidden lg:block bg-shape-red"></div>
+
+    <header class="flex justify-between items-center px-6 py-4 border-b border-gray-600 bg-[#333333] z-20 relative">
+        <div class="flex items-center gap-3">
+            <svg width="32" height="32" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M20 0L24 10H34L26 18L30 28L20 22L10 28L14 18L6 10H16L20 0Z" fill="#882444" />
+                <path d="M20 10L22 15H27L23 19L25 24L20 21L15 24L17 19L13 15H18L20 10Z" fill="#00904A" />
+                <circle cx="20" cy="20" r="3" fill="white" />
+            </svg>
+            <div class="flex flex-col">
+                <span class="text-[10px] text-right text-gray-300 font-serif leading-none">وافد</span>
+                <span class="font-bold text-xl leading-none tracking-wide">MCappointment</span>
+            </div>
+        </div>
+        <div class="flex items-center gap-4">
+            <a href="#login"
+                class="bg-[#00904A] hover:bg-[#00753a] text-white px-4 py-2 rounded font-semibold transition duration-200">Login</a>
+            <button id="menuButton" class="text-white">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24"
+                    stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <main class="flex-grow px-6 py-10 max-w-6xl mx-auto w-full z-10 relative">
+
+        <div class="mb-10">
+            <h1 class="text-4xl font-normal mb-4">Welcome to MCappointment</h1>
+            <p class="text-gray-400 text-sm mb-6 max-w-lg leading-relaxed">
+                MCappointment is an individual seeking employment or residency in any of The Gulf Cooperation Council
+                States.
+            </p>
+            <p class="font-bold text-sm text-white">We wish you good health and happiness.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 max-w-4xl">
+
+            <div class="bg-white rounded p-6 shadow-lg text-gray-800 flex flex-col">
+                <div class="w-12 h-12 rounded-full bg-[#862646] flex items-center justify-center mb-4">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24"
+                        stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                    </svg>
+                </div>
+                <h2 class="text-lg font-bold mb-2 text-black">Medical Examinations</h2>
+                <p class="text-[13px] text-gray-500 mb-8 leading-snug">
+                    Book your health check-up appointment or view your test results
+                </p>
+                <div class="space-y-3 mt-auto">
+                    <button
+                        class="w-full bg-[#333333] hover:bg-black text-white py-3 rounded text-[13px] font-medium transition duration-200">
+                        Book an Appointment
+                    </button>
+                    <button
+                        class="w-full bg-white border border-gray-400 text-[#333333] hover:bg-gray-50 py-3 rounded text-[13px] font-medium transition duration-200">
+                        View Medical Reports
+                    </button>
+                </div>
+            </div>
+
+            <div class="bg-white rounded p-6 shadow-lg text-gray-800 flex flex-col">
+                <div class="w-12 h-12 rounded-full bg-[#862646] flex items-center justify-center mb-4">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24"
+                        stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+                    </svg>
+                </div>
+                <h2 class="text-lg font-bold mb-2 text-black">Medical Centers</h2>
+                <p class="text-[13px] text-gray-500 mb-8 leading-snug">
+                    Apply for MCappointment medical centers accreditation or check your accreditation status
+                </p>
+                <div class="space-y-3 mt-auto">
+                    <button
+                        class="w-full bg-[#333333] hover:bg-black text-white py-3 rounded text-[13px] font-medium transition duration-200">
+                        Apply
+                    </button>
+                    <button
+                        class="w-full bg-white border border-gray-400 text-[#333333] hover:bg-gray-50 py-3 rounded text-[13px] font-medium transition duration-200">
+                        Medical Centers List
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="bg-[#262626] border-t border-gray-700 pt-10 pb-6 relative z-20">
+        <div class="flex flex-col items-center justify-center">
+
+            <div class="flex items-center gap-4 mb-6">
+                <div class="text-right text-gray-300 border-r border-gray-500 pr-3 py-1">
+                    <p class="text-[12px] font-bold">مجلس الصحة</p>
+                    <p class="text-[9px]">لدول مجلس التعاون</p>
+                    <p class="text-[8px] uppercase tracking-wider mt-0.5">Gulf Health Council</p>
+                </div>
+                <div class="flex items-center">
+                    <svg width="30" height="30" viewBox="0 0 40 40" fill="none">
+                        <circle cx="20" cy="20" r="18" stroke="#C5A96F" stroke-width="2" />
+                        <path d="M20 5L24 15H35L26 22L30 35L20 28L10 35L14 22L5 15H16L20 5Z" fill="#DA291C" />
+                    </svg>
+                    <svg width="30" height="30" viewBox="0 0 40 40" class="ml-2">
+                        <circle cx="20" cy="20" r="18" stroke="#C5A96F" stroke-width="2" />
+                        <rect x="10" y="12" width="20" height="16" fill="#C5A96F" />
+                    </svg>
+                </div>
+            </div>
+
+            <div class="flex space-x-6 mb-6 text-gray-400">
+                <a href="#" class="hover:text-white transition"><svg class="w-4 h-4" fill="currentColor"
+                        viewBox="0 0 24 24">
+                        <path
+                            d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+                    </svg></a>
+                <a href="#" class="hover:text-white transition"><svg class="w-4 h-4" fill="currentColor"
+                        viewBox="0 0 24 24">
+                        <path
+                            d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+                    </svg></a>
+                <a href="#" class="hover:text-white transition"><svg class="w-4 h-4" fill="currentColor"
+                        viewBox="0 0 24 24">
+                        <path
+                            d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z" />
+                    </svg></a>
+                <a href="#" class="hover:text-white transition"><svg class="w-4 h-4" fill="currentColor"
+                        viewBox="0 0 24 24">
+                        <path
+                            d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z" />
+                    </svg></a>
+            </div>
+
+            <p class="text-[10px] text-gray-500">© 2026 oraab. All rights reserved</p>
+
+            <button
+                class="absolute bottom-6 right-6 bg-[#444] p-2 rounded-full shadow-lg hover:bg-gray-600 transition border border-gray-600">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-300" fill="none" viewBox="0 0 24 24"
+                    stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9" />
+                </svg>
+            </button>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const buttons = document.querySelectorAll('button');
+
+            buttons.forEach(btn => {
+                btn.addEventListener('click', function (e) {
+                    // Simple animation de clic sans navigation
+                    if (this.id === 'menuButton') return; // Ignore menu for simple effect
+
+                    const originalText = this.innerText;
+                    this.style.opacity = '0.7';
+
+                    setTimeout(() => {
+                        this.style.opacity = '1';
+                    }, 150);
+                });
+            });
+
+            // Toggle menu (visuel seulement pour la démo)
+            const menuBtn = document.getElementById('menuButton');
+            menuBtn.addEventListener('click', () => {
+                // Animation de l'icône
+                menuBtn.classList.toggle('text-gray-400');
+            });
+        });
+    </script>
+</body>
+
+</html>
